@@ -6090,8 +6090,8 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261129T204044475Z",
-  "last_attempted_check_at_utc": "2026-11-29T20:40:44.475Z",
+  "refresh_run_id": "refresh-20261130T083909875Z",
+  "last_attempted_check_at_utc": "2026-11-30T08:39:09.875Z",
   "source_checks": {
     "HackerOne": {
       "checked_at_utc": null,
@@ -6104,7 +6104,7 @@
       "failure_codes": [
         "hackerone_cards_missing"
       ],
-      "consecutive_failures": 54
+      "consecutive_failures": 55
     }
   },
   "last_permitted_check_at_utc": "2026-11-02T21:46:45.707Z"
