@@ -3202,14 +3202,6 @@
       "industry": null
     },
     {
-      "id": "hackerone:1password",
-      "platform": "HackerOne",
-      "name": "1Password - Enterprise Password Manager",
-      "url": "https://hackerone.com/1password",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
       "id": "hackerone:1win_com",
       "platform": "HackerOne",
       "name": "1win",
@@ -3238,14 +3230,6 @@
       "platform": "HackerOne",
       "name": "8x8",
       "url": "https://hackerone.com/8x8-bounty",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
-      "id": "hackerone:abercrombie_fitch_bbp",
-      "platform": "HackerOne",
-      "name": "Abercrombie & Fitch Bug Bounty",
-      "url": "https://hackerone.com/abercrombie_fitch_bbp",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -3290,6 +3274,14 @@
       "industry": null
     },
     {
+      "id": "hackerone:algolia",
+      "platform": "HackerOne",
+      "name": "Algolia",
+      "url": "https://hackerone.com/algolia",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
       "id": "hackerone:alsco",
       "platform": "HackerOne",
       "name": "ALSCO",
@@ -3310,6 +3302,14 @@
       "platform": "HackerOne",
       "name": "Anduril Industries",
       "url": "https://hackerone.com/anduril_industries",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
+      "id": "hackerone:anker",
+      "platform": "HackerOne",
+      "name": "Anker",
+      "url": "https://hackerone.com/anker",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -3374,6 +3374,14 @@
       "platform": "HackerOne",
       "name": "Basecamp",
       "url": "https://hackerone.com/basecamp",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
+      "id": "hackerone:bitmex",
+      "platform": "HackerOne",
+      "name": "BitMEX",
+      "url": "https://hackerone.com/bitmex",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -3554,6 +3562,14 @@
       "industry": null
     },
     {
+      "id": "hackerone:coupang",
+      "platform": "HackerOne",
+      "name": "Coupang",
+      "url": "https://hackerone.com/coupang",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
       "id": "hackerone:coupang_tw",
       "platform": "HackerOne",
       "name": "Coupang Taiwan",
@@ -3650,14 +3666,6 @@
       "industry": null
     },
     {
-      "id": "hackerone:dynatrace",
-      "platform": "HackerOne",
-      "name": "Dynatrace",
-      "url": "https://hackerone.com/dynatrace",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
       "id": "hackerone:dyson",
       "platform": "HackerOne",
       "name": "Dyson",
@@ -3710,14 +3718,6 @@
       "platform": "HackerOne",
       "name": "Eternal",
       "url": "https://hackerone.com/eternal",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
-      "id": "hackerone:eufy_security",
-      "platform": "HackerOne",
-      "name": "eufy Security",
-      "url": "https://hackerone.com/eufy_security",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -3822,6 +3822,14 @@
       "platform": "HackerOne",
       "name": "ForeScout Technologies",
       "url": "https://hackerone.com/forescout_technologies",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
+      "id": "hackerone:freshworks",
+      "platform": "HackerOne",
+      "name": "Freshworks",
+      "url": "https://hackerone.com/freshworks",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -4014,14 +4022,6 @@
       "platform": "HackerOne",
       "name": "Kiwi.com",
       "url": "https://hackerone.com/kiwicom",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
-      "id": "hackerone:klarna",
-      "platform": "HackerOne",
-      "name": "Klarna",
-      "url": "https://hackerone.com/klarna",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -4230,6 +4230,14 @@
       "platform": "HackerOne",
       "name": "Node.js",
       "url": "https://hackerone.com/nodejs",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
+      "id": "hackerone:northerntechhq",
+      "platform": "HackerOne",
+      "name": "Northern.tech",
+      "url": "https://hackerone.com/northerntechhq",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -4494,14 +4502,6 @@
       "platform": "HackerOne",
       "name": "Semrush",
       "url": "https://hackerone.com/semrush",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
-      "id": "hackerone:sheer_bbp",
-      "platform": "HackerOne",
-      "name": "Sheer",
-      "url": "https://hackerone.com/sheer_bbp",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -6090,22 +6090,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261130T083909875Z",
-  "last_attempted_check_at_utc": "2026-11-30T08:39:09.875Z",
+  "refresh_run_id": "refresh-20261201T023012062Z",
+  "last_attempted_check_at_utc": "2026-12-01T02:30:12.062Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": null,
-      "status": "live_refresh_failed_snapshot_retained",
-      "inventory_at_utc": "2026-11-02T21:46:45.707Z",
+      "checked_at_utc": "2026-12-01T02:30:12.062Z",
+      "status": "live_inventory_promoted",
+      "inventory_at_utc": "2026-12-01T02:30:12.062Z",
       "included": 217,
-      "raw_count": null,
-      "duplicates_removed": null,
-      "pages": 0,
-      "failure_codes": [
-        "hackerone_cards_missing"
-      ],
-      "consecutive_failures": 55
+      "raw_count": 217,
+      "duplicates_removed": 0,
+      "pages": 1,
+      "failure_codes": [],
+      "consecutive_failures": 0
     }
   },
-  "last_permitted_check_at_utc": "2026-11-02T21:46:45.707Z"
+  "last_permitted_check_at_utc": "2026-12-01T02:30:12.062Z"
 }
