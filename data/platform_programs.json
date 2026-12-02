@@ -3234,6 +3234,14 @@
       "industry": null
     },
     {
+      "id": "hackerone:abercrombie_fitch_bbp",
+      "platform": "HackerOne",
+      "name": "Abercrombie & Fitch Bug Bounty",
+      "url": "https://hackerone.com/abercrombie_fitch_bbp",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
       "id": "hackerone:acronis",
       "platform": "HackerOne",
       "name": "Acronis",
@@ -3558,6 +3566,14 @@
       "platform": "HackerOne",
       "name": "Compass",
       "url": "https://hackerone.com/compass-bbp",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
+      "id": "hackerone:corporatetools",
+      "platform": "HackerOne",
+      "name": "Corporate Tools",
+      "url": "https://hackerone.com/corporatetools",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -6090,20 +6106,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261201T023012062Z",
-  "last_attempted_check_at_utc": "2026-12-01T02:30:12.062Z",
+  "refresh_run_id": "refresh-20261202T105909998Z",
+  "last_attempted_check_at_utc": "2026-12-02T10:59:09.998Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-01T02:30:12.062Z",
+      "checked_at_utc": "2026-12-02T10:59:09.998Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-01T02:30:12.062Z",
-      "included": 217,
-      "raw_count": 217,
+      "inventory_at_utc": "2026-12-02T10:59:09.998Z",
+      "included": 219,
+      "raw_count": 219,
       "duplicates_removed": 0,
       "pages": 1,
       "failure_codes": [],
       "consecutive_failures": 0
     }
   },
-  "last_permitted_check_at_utc": "2026-12-01T02:30:12.062Z"
+  "last_permitted_check_at_utc": "2026-12-02T10:59:09.998Z"
 }
