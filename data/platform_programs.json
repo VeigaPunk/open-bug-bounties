@@ -3282,14 +3282,6 @@
       "industry": null
     },
     {
-      "id": "hackerone:algolia",
-      "platform": "HackerOne",
-      "name": "Algolia",
-      "url": "https://hackerone.com/algolia",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
       "id": "hackerone:alsco",
       "platform": "HackerOne",
       "name": "ALSCO",
@@ -3982,14 +3974,6 @@
       "platform": "HackerOne",
       "name": "inDrive",
       "url": "https://hackerone.com/indrive",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
-      "id": "hackerone:insightly",
-      "platform": "HackerOne",
-      "name": "Insightly",
-      "url": "https://hackerone.com/insightly",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -6114,20 +6098,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261203T150804803Z",
-  "last_attempted_check_at_utc": "2026-12-03T15:08:04.803Z",
+  "refresh_run_id": "refresh-20261204T132759299Z",
+  "last_attempted_check_at_utc": "2026-12-04T13:27:59.299Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-03T15:08:04.803Z",
+      "checked_at_utc": "2026-12-04T13:27:59.299Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-03T15:08:04.803Z",
-      "included": 220,
-      "raw_count": 220,
+      "inventory_at_utc": "2026-12-04T13:27:59.299Z",
+      "included": 218,
+      "raw_count": 218,
       "duplicates_removed": 0,
       "pages": 1,
       "failure_codes": [],
       "consecutive_failures": 0
     }
   },
-  "last_permitted_check_at_utc": "2026-12-03T15:08:04.803Z"
+  "last_permitted_check_at_utc": "2026-12-04T13:27:59.299Z"
 }
