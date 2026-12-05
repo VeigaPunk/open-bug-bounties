@@ -3418,14 +3418,6 @@
       "industry": null
     },
     {
-      "id": "hackerone:brave",
-      "platform": "HackerOne",
-      "name": "Brave Software",
-      "url": "https://hackerone.com/brave",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
       "id": "hackerone:braze_inc",
       "platform": "HackerOne",
       "name": "Braze, Inc.",
@@ -4242,14 +4234,6 @@
       "industry": null
     },
     {
-      "id": "hackerone:northerntechhq",
-      "platform": "HackerOne",
-      "name": "Northern.tech",
-      "url": "https://hackerone.com/northerntechhq",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
       "id": "hackerone:notion",
       "platform": "HackerOne",
       "name": "Notion Labs, Inc.",
@@ -4890,10 +4874,10 @@
       "industry": null
     },
     {
-      "id": "hackerone:x",
+      "id": "hackerone:spacexsi",
       "platform": "HackerOne",
       "name": "X / xAI",
-      "url": "https://hackerone.com/x",
+      "url": "https://hackerone.com/spacexsi",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -6098,20 +6082,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261204T132759299Z",
-  "last_attempted_check_at_utc": "2026-12-04T13:27:59.299Z",
+  "refresh_run_id": "refresh-20261205T075939202Z",
+  "last_attempted_check_at_utc": "2026-12-05T07:59:39.202Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-04T13:27:59.299Z",
+      "checked_at_utc": "2026-12-05T07:59:39.202Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-04T13:27:59.299Z",
-      "included": 218,
-      "raw_count": 218,
+      "inventory_at_utc": "2026-12-05T07:59:39.202Z",
+      "included": 216,
+      "raw_count": 216,
       "duplicates_removed": 0,
       "pages": 1,
       "failure_codes": [],
       "consecutive_failures": 0
     }
   },
-  "last_permitted_check_at_utc": "2026-12-04T13:27:59.299Z"
+  "last_permitted_check_at_utc": "2026-12-05T07:59:39.202Z"
 }
