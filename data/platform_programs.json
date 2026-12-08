@@ -3418,6 +3418,14 @@
       "industry": null
     },
     {
+      "id": "hackerone:brave",
+      "platform": "HackerOne",
+      "name": "Brave Software",
+      "url": "https://hackerone.com/brave",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
       "id": "hackerone:braze_inc",
       "platform": "HackerOne",
       "name": "Braze, Inc.",
@@ -4554,6 +4562,14 @@
       "industry": null
     },
     {
+      "id": "hackerone:spacexsi",
+      "platform": "HackerOne",
+      "name": "SpaceXSI",
+      "url": "https://hackerone.com/spacexsi",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
       "id": "hackerone:spotify",
       "platform": "HackerOne",
       "name": "Spotify",
@@ -4870,14 +4886,6 @@
       "platform": "HackerOne",
       "name": "WordPress",
       "url": "https://hackerone.com/wordpress",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
-      "id": "hackerone:spacexsi",
-      "platform": "HackerOne",
-      "name": "X / xAI",
-      "url": "https://hackerone.com/spacexsi",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -6082,20 +6090,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261207T083019651Z",
-  "last_attempted_check_at_utc": "2026-12-07T08:30:19.651Z",
+  "refresh_run_id": "refresh-20261208T021617758Z",
+  "last_attempted_check_at_utc": "2026-12-08T02:16:17.758Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-07T08:30:19.651Z",
+      "checked_at_utc": "2026-12-08T02:16:17.758Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-07T08:30:19.651Z",
-      "included": 216,
-      "raw_count": 216,
+      "inventory_at_utc": "2026-12-08T02:16:17.758Z",
+      "included": 217,
+      "raw_count": 217,
       "duplicates_removed": 0,
       "pages": 1,
       "failure_codes": [],
       "consecutive_failures": 0
     }
   },
-  "last_permitted_check_at_utc": "2026-12-07T08:30:19.651Z"
+  "last_permitted_check_at_utc": "2026-12-08T02:16:17.758Z"
 }
