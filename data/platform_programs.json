@@ -4266,6 +4266,14 @@
       "industry": null
     },
     {
+      "id": "hackerone:omise",
+      "platform": "HackerOne",
+      "name": "Omise",
+      "url": "https://hackerone.com/omise",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
       "id": "hackerone:oppo_bbp",
       "platform": "HackerOne",
       "name": "OPPO",
@@ -6090,20 +6098,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261208T021617758Z",
-  "last_attempted_check_at_utc": "2026-12-08T02:16:17.758Z",
+  "refresh_run_id": "refresh-20261208T233734575Z",
+  "last_attempted_check_at_utc": "2026-12-08T23:37:34.575Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-08T02:16:17.758Z",
+      "checked_at_utc": "2026-12-08T23:37:34.575Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-08T02:16:17.758Z",
-      "included": 217,
-      "raw_count": 217,
+      "inventory_at_utc": "2026-12-08T23:37:34.575Z",
+      "included": 218,
+      "raw_count": 218,
       "duplicates_removed": 0,
       "pages": 1,
       "failure_codes": [],
       "consecutive_failures": 0
     }
   },
-  "last_permitted_check_at_utc": "2026-12-08T02:16:17.758Z"
+  "last_permitted_check_at_utc": "2026-12-08T23:37:34.575Z"
 }

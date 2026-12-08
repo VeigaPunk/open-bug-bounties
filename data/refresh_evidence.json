@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "run_id": "refresh-20261208T021617758Z",
-  "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+  "run_id": "refresh-20261208T233734575Z",
+  "attempted_at_utc": "2026-12-08T23:37:34.575Z",
   "status": "partial",
   "coverage": {
     "configured_sources": 9,
@@ -12,13 +12,13 @@
     "complete_sources": 1
   },
   "totals": {
-    "records": 1087,
-    "canonical_urls": 1087,
+    "records": 1088,
+    "canonical_urls": 1088,
     "duplicate_urls": 0,
     "independent_configured": 60,
     "independent_eligible": 47,
-    "live_raw_candidates": 258,
-    "live_deduplicated_candidates": 258,
+    "live_raw_candidates": 259,
+    "live_deduplicated_candidates": 259,
     "live_duplicates_removed": 0
   },
   "datasets": [
@@ -26,19 +26,19 @@
       "id": "independent",
       "path": "data/independent_programs.json",
       "records": 60,
-      "sha256": "9c4431d5d94f1206184f2c72c8f6d1cc52d1d67d6f60133fd01616e1aabe1f54"
+      "sha256": "e7ae8f15611f593dc837fc2a5f6e4b809cef2bc38df509d60072e7ad6cf3f6a8"
     },
     {
       "id": "platform",
       "path": "data/platform_programs.json",
-      "records": 761,
-      "sha256": "2cb68c28e261d55e8e197b09f11474eb7397874b4759aae560fc933a02558c0f"
+      "records": 762,
+      "sha256": "c2bf5de7d6f604c2f8993e3ce16de494512beb265b0efa4b8cf7ae4363fad58f"
     },
     {
       "id": "web3",
       "path": "data/web3_programs.json",
       "records": 279,
-      "sha256": "1624f728ffe6861d2703471c95676e6cc7504d6d3ac8d76916b546f4ae11e6d3"
+      "sha256": "ea19c9c66abf255b6f0a962eeeb6e452ea2796ea634a62bd8214f35cf50e95ac"
     }
   ],
   "sources": [
@@ -50,30 +50,30 @@
       "parser_version": "hackerone-cards/v1",
       "status": "live_inventory_promoted",
       "complete": true,
-      "attempted_at_utc": "2026-12-08T02:16:17.758Z",
-      "checked_at_utc": "2026-12-08T02:16:17.758Z",
-      "inventory_at_utc": "2026-12-08T02:16:17.758Z",
-      "count": 217,
-      "raw_count": 217,
-      "deduplicated_count": 217,
+      "attempted_at_utc": "2026-12-08T23:37:34.575Z",
+      "checked_at_utc": "2026-12-08T23:37:34.575Z",
+      "inventory_at_utc": "2026-12-08T23:37:34.575Z",
+      "count": 218,
+      "raw_count": 218,
+      "deduplicated_count": 218,
       "duplicates_removed": 0,
-      "directory_items_seen": 371,
+      "directory_items_seen": 372,
       "pages": [
         {
           "index": 1,
           "url": "https://www.hackerone.com/bug-bounty-programs",
-          "fetched_at_utc": "2026-12-08T02:16:17.758Z",
+          "fetched_at_utc": "2026-12-08T23:37:34.575Z",
           "http_status": 200,
-          "bytes": 997670,
-          "sha256": "a8c1f4bf187c8d96aa62788121f5c212432a09a7b937405539e5adabcfd048d5"
+          "bytes": 998660,
+          "sha256": "0950bc31f81266a2d458cb12f4e98fa1b804560dc015d2fb2e93ea1cc474781a"
         }
       ],
       "drift": {
         "added": [
-          "https://hackerone.com/brave"
+          "https://hackerone.com/omise"
         ],
         "removed": [],
-        "churn": 0.004608294930875576
+        "churn": 0.0045871559633027525
       },
       "failure_codes": [],
       "retention": null
@@ -85,7 +85,7 @@
       "access_mode": "retained_permission_limited",
       "status": "policy_limited_snapshot_retained",
       "complete": false,
-      "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+      "attempted_at_utc": "2026-12-08T23:37:34.575Z",
       "checked_at_utc": null,
       "inventory_at_utc": "2026-08-06T00:44:32Z",
       "count": 241,
@@ -105,7 +105,7 @@
       "access_mode": "retained_permission_limited",
       "status": "policy_limited_snapshot_retained",
       "complete": false,
-      "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+      "attempted_at_utc": "2026-12-08T23:37:34.575Z",
       "checked_at_utc": null,
       "inventory_at_utc": "2026-08-06T00:44:32Z",
       "count": 82,
@@ -125,7 +125,7 @@
       "access_mode": "retained_permission_limited",
       "status": "policy_limited_snapshot_retained",
       "complete": false,
-      "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+      "attempted_at_utc": "2026-12-08T23:37:34.575Z",
       "checked_at_utc": null,
       "inventory_at_utc": "2026-08-06T00:44:32Z",
       "count": 62,
@@ -145,7 +145,7 @@
       "access_mode": "retained_permission_limited",
       "status": "policy_limited_snapshot_retained",
       "complete": false,
-      "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+      "attempted_at_utc": "2026-12-08T23:37:34.575Z",
       "checked_at_utc": null,
       "inventory_at_utc": "2026-08-06T00:44:32Z",
       "count": 159,
@@ -165,7 +165,7 @@
       "access_mode": "retained_permission_limited",
       "status": "policy_limited_snapshot_retained",
       "complete": false,
-      "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+      "attempted_at_utc": "2026-12-08T23:37:34.575Z",
       "checked_at_utc": null,
       "inventory_at_utc": "2026-08-06T00:40:25.117Z",
       "count": 187,
@@ -185,7 +185,7 @@
       "access_mode": "retained_permission_limited",
       "status": "policy_limited_snapshot_retained",
       "complete": false,
-      "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+      "attempted_at_utc": "2026-12-08T23:37:34.575Z",
       "checked_at_utc": null,
       "inventory_at_utc": "2026-08-06T00:40:25.117Z",
       "count": 51,
@@ -206,7 +206,7 @@
       "parser_version": "sherlock-cards/v1",
       "status": "live_refresh_failed_snapshot_retained",
       "complete": false,
-      "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+      "attempted_at_utc": "2026-12-08T23:37:34.575Z",
       "checked_at_utc": null,
       "inventory_at_utc": "2026-12-02T10:59:09.998Z",
       "count": 41,
@@ -228,8 +228,8 @@
       "access_mode": "public_policy_checks",
       "status": "partial_last_good_retained",
       "complete": false,
-      "attempted_at_utc": "2026-12-08T02:16:17.758Z",
-      "checked_at_utc": "2026-12-08T02:16:17.758Z",
+      "attempted_at_utc": "2026-12-08T23:37:34.575Z",
+      "checked_at_utc": "2026-12-08T23:37:34.575Z",
       "inventory_at_utc": null,
       "count": 47,
       "configured_count": 60,
@@ -243,60 +243,60 @@
         {
           "id": "google-vrp-family",
           "url": "https://bughunters.google.com/about/rules/google-friends/google-and-alphabet-vulnerability-reward-program-vrp-rules",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "microsoft-bounty-family",
           "url": "https://www.microsoft.com/en-us/msrc/bounty",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
         {
           "id": "apple-security-bounty",
           "url": "https://security.apple.com/bounty/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "robots_unavailable"
         },
         {
           "id": "meta-bug-bounty",
           "url": "https://bugbounty.meta.com/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "mozilla-security-bounties",
           "url": "https://www.mozilla.org/en-US/security/bug-bounty/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
         {
           "id": "github-bug-bounty",
           "url": "https://bounty.github.com/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
         {
           "id": "intel-bug-bounty",
           "url": "https://www.intel.com/content/www/us/en/security/security-practices/vulnerability-management/bug-bounty-program.html",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "redirect_or_path_not_allowed"
         },
         {
           "id": "samsung-mobile-security-rewards",
           "url": "https://security.samsungmobile.com/rewardsProgram.smsb",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "robots_unavailable"
         },
         {
           "id": "synology-security-bounty",
           "url": "https://www.synology.com/security/bounty_program",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "redirect_or_path_not_allowed"
         },
         {
@@ -316,14 +316,14 @@
         {
           "id": "proton-bug-bounty",
           "url": "https://proton.me/security/bug-bounty",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
         {
           "id": "expressvpn-bug-bounty",
           "url": "https://www.expressvpn.com/bug-bounty",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
@@ -351,7 +351,7 @@
         {
           "id": "wordpress-security-bounty",
           "url": "https://make.wordpress.org/core/handbook/testing/reporting-security-vulnerabilities/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
@@ -365,62 +365,62 @@
         {
           "id": "gitlab-public-bug-bounty",
           "url": "https://about.gitlab.com/blog/inside-the-gitlab-public-bug-bounty-program/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "redirect_or_path_not_allowed"
         },
         {
           "id": "elastic-bug-bounty",
           "url": "https://www.elastic.co/product-security",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "atlassian-public-bug-bounty",
           "url": "https://www.atlassian.com/trust/security/report-a-vulnerability",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "cloudflare-public-bug-bounty",
           "url": "https://blog.cloudflare.com/cloudflare-bug-bounty-program/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "vercel-oss-bug-bounty",
           "url": "https://vercel.com/blog/the-vercel-oss-bug-bounty-program-is-now-available",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
         {
           "id": "digitalocean-paid-bug-bounty",
           "url": "https://www.digitalocean.com/blog/digitalocean-bug-bounty-program",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "glia-security-bounty",
           "url": "https://www.glia.com/security-bounty",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "shopify-bug-bounty",
           "url": "https://www.shopify.com/bugbounty/about",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "discord-bug-bounty",
           "url": "https://discord.com/security",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
@@ -434,60 +434,60 @@
         {
           "id": "stripe-bug-bounty",
           "url": "https://docs.stripe.com/security",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "paypal-bug-bounty",
           "url": "https://www.paypal.com/us/webapps/mpp/security-tools/reporting-security-issues",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "access_denied"
         },
         {
           "id": "onepassword-bug-bounty",
           "url": "https://support.1password.com/security-assessments/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
         {
           "id": "dashlane-bug-bounty",
           "url": "https://www.dashlane.com/security/researchers",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
         {
           "id": "keeper-bugcrowd-bounty",
           "url": "https://www.keepersecurity.com/vulnerability-disclosure-policy/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
         {
           "id": "riot-games-bug-bounty",
           "url": "https://www.riotgames.com/en/reporting-a-security-vulnerability",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "epic-games-bug-bounty",
           "url": "https://www.epicgames.com/site/security",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "redirect_or_path_not_allowed"
         },
         {
           "id": "roblox-bug-bounty",
           "url": "https://en.help.roblox.com/hc/en-us/articles/360038516512-How-to-Report-Security-Exploits",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "access_denied"
         },
         {
           "id": "nintendo-product-security-bounty",
           "url": "https://www.nintendo.com/au/support/product-security/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
@@ -501,53 +501,53 @@
         {
           "id": "rockstar-games-public-bounty",
           "url": "https://support.rockstargames.com/articles/36Vh3bq19eTNSDWOsh9kIx/rockstar-games-public-hackerone-bug-bounty-program",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "network_request_timeout"
         },
         {
           "id": "nvidia-bug-bounty",
           "url": "https://www.nvidia.com/en-us/product-security/report-vulnerability/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "amd-bug-bounty",
           "url": "https://www.amd.com/en/resources/product-security.html",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "network_request_timeout"
         },
         {
           "id": "cisco-public-bounty-subprograms",
           "url": "https://sec.cloudapps.cisco.com/security/center/resources/cisco_bug_bounty_faq.html",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "redirect_or_path_not_allowed"
         },
         {
           "id": "palo-alto-networks-product-bounty",
           "url": "https://security.paloaltonetworks.com/bugbounty",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "sophos-bug-bounty",
           "url": "https://www.sophos.com/en-us/trust/responsible-disclosure",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "okta-auth0-public-bounties",
           "url": "https://www.okta.com/content/dam/okta---digital/en_us/legal/okta-vulnerability-disclosure-policy_v2.0.pdf",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
         {
           "id": "trend-micro-zdi",
           "url": "https://www.zerodayinitiative.com/about/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
@@ -561,14 +561,14 @@
         {
           "id": "xiaomi-security-reward",
           "url": "https://trust.mi.com/security",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "oppo-security-bounty",
           "url": "https://security.oppo.com/en/report",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "redirect_or_path_not_allowed"
         },
         {
@@ -588,33 +588,33 @@
         {
           "id": "openai-security-bug-bounty",
           "url": "https://openai.com/policies/coordinated-vulnerability-disclosure-policy/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
         {
           "id": "openai-safety-bug-bounty",
           "url": "https://openai.com/index/safety-bug-bounty/",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 206
         },
         {
           "id": "telegram-bug-bounty",
           "url": "https://core.telegram.org/bug-bounty",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "robots_unavailable"
         },
         {
           "id": "dropbox-bug-bounty",
           "url": "https://assets.dropbox.com/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "robots_unavailable"
         },
         {
           "id": "reddit-bug-bounty",
           "url": "https://redditinc.com/policies/bug-bounty-program",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "redirect_or_path_not_allowed"
         },
         {
@@ -634,14 +634,14 @@
         {
           "id": "swiss-post-bug-bounty",
           "url": "https://site.post.ch/en/about-us/security/bug-bounty",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "reachable",
           "http_status": 200
         },
         {
           "id": "tesla-product-security-bounty",
           "url": "https://www.tesla.com/legal/security",
-          "attempted_at_utc": "2026-12-08T02:16:17.758Z",
+          "attempted_at_utc": "2026-12-08T23:37:34.575Z",
           "status": "robots_unavailable"
         }
       ],
@@ -654,5 +654,5 @@
       "retention": "Failed or missing checks never remove a listing automatically."
     }
   ],
-  "evidence_id": "4e6abf04adc20284d4d3b0098203cda01bd8bafee17665a24b5e0db65f959574"
+  "evidence_id": "3f808dd0c6bd95ccc2a0612fd08d4dc0d75bfd9d6a29581cbb232b91adcad672"
 }
