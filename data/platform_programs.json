@@ -3418,6 +3418,14 @@
       "industry": null
     },
     {
+      "id": "hackerone:brave",
+      "platform": "HackerOne",
+      "name": "Brave Software",
+      "url": "https://hackerone.com/brave",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
       "id": "hackerone:braze_inc",
       "platform": "HackerOne",
       "name": "Braze, Inc.",
@@ -3698,14 +3706,6 @@
       "industry": null
     },
     {
-      "id": "hackerone:enjin",
-      "platform": "HackerOne",
-      "name": "Enjin",
-      "url": "https://hackerone.com/enjin",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
       "id": "hackerone:epicgames",
       "platform": "HackerOne",
       "name": "Epic Games",
@@ -3826,14 +3826,6 @@
       "industry": null
     },
     {
-      "id": "hackerone:freshworks",
-      "platform": "HackerOne",
-      "name": "Freshworks",
-      "url": "https://hackerone.com/freshworks",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
       "id": "hackerone:fronthq",
       "platform": "HackerOne",
       "name": "Front",
@@ -3854,14 +3846,6 @@
       "platform": "HackerOne",
       "name": "GitLab",
       "url": "https://hackerone.com/gitlab",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
-      "id": "hackerone:gocardless_bbp",
-      "platform": "HackerOne",
-      "name": "GoCardless Bug Bounty Program",
-      "url": "https://hackerone.com/gocardless_bbp",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -6090,20 +6074,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261214T035044230Z",
-  "last_attempted_check_at_utc": "2026-12-14T03:50:44.230Z",
+  "refresh_run_id": "refresh-20261215T100900768Z",
+  "last_attempted_check_at_utc": "2026-12-15T10:09:00.768Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-14T03:50:44.230Z",
+      "checked_at_utc": "2026-12-15T10:09:00.768Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-14T03:50:44.230Z",
-      "included": 217,
-      "raw_count": 217,
+      "inventory_at_utc": "2026-12-15T10:09:00.768Z",
+      "included": 215,
+      "raw_count": 215,
       "duplicates_removed": 0,
       "pages": 1,
       "failure_codes": [],
       "consecutive_failures": 0
     }
   },
-  "last_permitted_check_at_utc": "2026-12-14T03:50:44.230Z"
+  "last_permitted_check_at_utc": "2026-12-15T10:09:00.768Z"
 }
