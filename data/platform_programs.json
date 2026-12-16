@@ -3578,14 +3578,6 @@
       "industry": null
     },
     {
-      "id": "hackerone:coupang_tw",
-      "platform": "HackerOne",
-      "name": "Coupang Taiwan",
-      "url": "https://hackerone.com/coupang_tw",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
       "id": "hackerone:creditkarma",
       "platform": "HackerOne",
       "name": "Credit Karma",
@@ -4086,14 +4078,6 @@
       "platform": "HackerOne",
       "name": "Marriott Bug Bounty Program",
       "url": "https://hackerone.com/marriott",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
-      "id": "hackerone:matomo",
-      "platform": "HackerOne",
-      "name": "Matomo",
-      "url": "https://hackerone.com/matomo",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -6074,20 +6058,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261215T100900768Z",
-  "last_attempted_check_at_utc": "2026-12-15T10:09:00.768Z",
+  "refresh_run_id": "refresh-20261216T060014494Z",
+  "last_attempted_check_at_utc": "2026-12-16T06:00:14.494Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-15T10:09:00.768Z",
+      "checked_at_utc": "2026-12-16T06:00:14.494Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-15T10:09:00.768Z",
-      "included": 215,
-      "raw_count": 215,
+      "inventory_at_utc": "2026-12-16T06:00:14.494Z",
+      "included": 213,
+      "raw_count": 213,
       "duplicates_removed": 0,
       "pages": 1,
       "failure_codes": [],
       "consecutive_failures": 0
     }
   },
-  "last_permitted_check_at_utc": "2026-12-15T10:09:00.768Z"
+  "last_permitted_check_at_utc": "2026-12-16T06:00:14.494Z"
 }
