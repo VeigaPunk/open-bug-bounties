@@ -6042,13 +6042,13 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261219T052610819Z",
-  "last_attempted_check_at_utc": "2026-12-19T05:26:10.819Z",
+  "refresh_run_id": "refresh-20261219T171114748Z",
+  "last_attempted_check_at_utc": "2026-12-19T17:11:14.748Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-19T05:26:10.819Z",
+      "checked_at_utc": "2026-12-19T17:11:14.748Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-19T05:26:10.819Z",
+      "inventory_at_utc": "2026-12-19T17:11:14.748Z",
       "included": 211,
       "raw_count": 211,
       "duplicates_removed": 0,
@@ -6057,5 +6057,5 @@
       "consecutive_failures": 0
     }
   },
-  "last_permitted_check_at_utc": "2026-12-19T05:26:10.819Z"
+  "last_permitted_check_at_utc": "2026-12-19T17:11:14.748Z"
 }
