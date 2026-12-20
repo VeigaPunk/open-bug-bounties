@@ -2234,8 +2234,8 @@
       "kyc_required": null
     }
   ],
-  "refresh_run_id": "refresh-20261219T171114748Z",
-  "last_attempted_check_at_utc": "2026-12-19T17:11:14.748Z",
+  "refresh_run_id": "refresh-20261220T051610493Z",
+  "last_attempted_check_at_utc": "2026-12-20T05:16:10.493Z",
   "source_checks": {
     "Sherlock": {
       "checked_at_utc": null,
@@ -2248,7 +2248,7 @@
       "failure_codes": [
         "redirect_or_path_not_allowed"
       ],
-      "consecutive_failures": 24
+      "consecutive_failures": 25
     }
   },
   "last_permitted_check_at_utc": "2026-12-02T10:59:09.998Z",
