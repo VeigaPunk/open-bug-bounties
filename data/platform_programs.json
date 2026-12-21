@@ -3418,6 +3418,14 @@
       "industry": null
     },
     {
+      "id": "hackerone:brave",
+      "platform": "HackerOne",
+      "name": "Brave Software",
+      "url": "https://hackerone.com/brave",
+      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
+      "industry": null
+    },
+    {
       "id": "hackerone:braze_inc",
       "platform": "HackerOne",
       "name": "Braze, Inc.",
@@ -3982,14 +3990,6 @@
       "platform": "HackerOne",
       "name": "Kiwi.com",
       "url": "https://hackerone.com/kiwicom",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
-      "id": "hackerone:klarna",
-      "platform": "HackerOne",
-      "name": "Klarna",
-      "url": "https://hackerone.com/klarna",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -4670,14 +4670,6 @@
       "platform": "HackerOne",
       "name": "Twilio",
       "url": "https://hackerone.com/twilio",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
-      "id": "hackerone:uber",
-      "platform": "HackerOne",
-      "name": "Uber",
-      "url": "https://hackerone.com/uber",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -6042,20 +6034,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261221T055222633Z",
-  "last_attempted_check_at_utc": "2026-12-21T05:52:22.633Z",
+  "refresh_run_id": "refresh-20261221T210911720Z",
+  "last_attempted_check_at_utc": "2026-12-21T21:09:11.720Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-21T05:52:22.633Z",
+      "checked_at_utc": "2026-12-21T21:09:11.720Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-21T05:52:22.633Z",
-      "included": 211,
-      "raw_count": 211,
+      "inventory_at_utc": "2026-12-21T21:09:11.720Z",
+      "included": 210,
+      "raw_count": 210,
       "duplicates_removed": 0,
       "pages": 1,
       "failure_codes": [],
       "consecutive_failures": 0
     }
   },
-  "last_permitted_check_at_utc": "2026-12-21T05:52:22.633Z"
+  "last_permitted_check_at_utc": "2026-12-21T21:09:11.720Z"
 }
