@@ -5,6 +5,7 @@ import { request as httpsRequest } from "node:https";
 import { isIP } from "node:net";
 import { basename, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
 import { parse } from "parse5";
 
 const USER_AGENT =
@@ -24,12 +25,14 @@ const MAX_ROBOTS_WILDCARDS = 64;
 const MAX_ROBOTS_TARGET_LENGTH = 8_192;
 const MAX_INVENTORY_CHURN = 0.35;
 const MAX_REQUESTS_PER_ORIGIN = 25;
+export const MAX_RECORD_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 const files = {
   independent: new URL("../data/independent_programs.json", import.meta.url),
   platform: new URL("../data/platform_programs.json", import.meta.url),
   web3: new URL("../data/web3_programs.json", import.meta.url),
   evidence: new URL("../data/refresh_evidence.json", import.meta.url),
+  lock: new URL("../data/.refresh.lock", import.meta.url),
 };
 
 export const SOURCE_DEFINITIONS = {
@@ -43,9 +46,9 @@ export const SOURCE_DEFINITIONS = {
   Sherlock: {
     id: "sherlock",
     name: "Sherlock",
-    directoryUrl: "https://audits.sherlock.xyz/bug-bounties",
+    directoryUrl: "https://app.sherlock.xyz/bug-bounties",
     pathPrefix: "/bug-bounties",
-    parserVersion: "sherlock-cards/v1",
+    parserVersion: "sherlock-list/v2",
   },
 };
 
@@ -112,6 +115,13 @@ const DATASET_BINDINGS = Object.freeze([
 const RUN_ID_PATTERN = /^refresh-\d{8}T\d{9}Z$/u;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/u;
 
+export const EXIT = Object.freeze({
+  ok: 0,
+  failed: 1,
+  usage: 2,
+  liveSourceFailed: 3,
+});
+
 export class RefreshError extends Error {
   constructor(code, details = {}) {
     super(code);
@@ -121,8 +131,16 @@ export class RefreshError extends Error {
   }
 }
 
+class UsageError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "UsageError";
+    this.code = "usage";
+  }
+}
+
 function errorCode(error) {
-  return error instanceof RefreshError ? error.code : "unexpected_error";
+  return error instanceof RefreshError || error instanceof UsageError ? error.code : "unexpected_error";
 }
 
 function sha256(value) {
@@ -139,6 +157,8 @@ function compareAscii(left, right) {
 
 function normalizeWhitespace(value) {
   if (
+    // Rejecting control characters is the point of this check.
+    // eslint-disable-next-line no-control-regex
     /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/u.test(value) ||
     /\p{Bidi_Control}/u.test(value)
   ) {
@@ -201,10 +221,6 @@ function parseHtmlDocument(html) {
 
 function descendantByClasses(root, required) {
   return [...elementNodes(root)].find((node) => node !== root && hasClasses(node, required)) ?? null;
-}
-
-function descendantByTag(root, tagName) {
-  return [...elementNodes(root)].find((node) => node !== root && node.tagName === tagName) ?? null;
 }
 
 function paginationContainer(node) {
@@ -280,7 +296,7 @@ function sherlockProgramUrl(value, pageUrl) {
   const url = new URL(value, pageUrl);
   if (
     url.protocol !== "https:" ||
-    url.hostname.toLowerCase() !== "audits.sherlock.xyz" ||
+    url.hostname.toLowerCase() !== "app.sherlock.xyz" ||
     url.port ||
     url.username ||
     url.password ||
@@ -291,7 +307,16 @@ function sherlockProgramUrl(value, pageUrl) {
   }
   const match = /^\/bug-bounties\/(\d+)\/?$/u.exec(url.pathname);
   if (!match) throw new RefreshError("sherlock_program_url_invalid");
-  return { id: match[1], url: `https://audits.sherlock.xyz/bug-bounties/${match[1]}` };
+  return { id: match[1], url: `https://app.sherlock.xyz/bug-bounties/${match[1]}` };
+}
+
+function sherlockProgramPath(href, pageUrl) {
+  if (/^\/?bug-bounties\//u.test(href)) return true;
+  try {
+    return new URL(href, pageUrl).pathname.startsWith("/bug-bounties/");
+  } catch {
+    return false;
+  }
 }
 
 function nextPageFromDocument(document, pageUrl) {
@@ -394,30 +419,46 @@ export function parseHackerOnePage(html, pageUrl = SOURCE_DEFINITIONS.HackerOne.
 export function parseSherlockPage(html, pageUrl = SOURCE_DEFINITIONS.Sherlock.directoryUrl) {
   const document = parseHtmlDocument(html);
   const records = [];
+  const rowIds = new Set();
+  const featuredIds = [];
+  let rowCount = 0;
   for (const anchor of elementNodes(document)) {
+    if (anchor.tagName !== "a") continue;
     const href = attribute(anchor, "href");
-    if (anchor.tagName !== "a" || !classTokens(anchor).has("block") || !href) continue;
+    if (!href) continue;
     let identity;
     try {
       identity = sherlockProgramUrl(href, pageUrl);
     } catch (error) {
-      if (/^\/?bug-bounties\//u.test(href)) throw error;
+      if (sherlockProgramPath(href, pageUrl)) throw error;
       continue;
     }
-    const heading = descendantByTag(anchor, "h2");
-    const image = descendantByTag(anchor, "img");
-    const name = heading ? nodeText(heading) : normalizeWhitespace(attribute(image ?? {}, "alt") ?? "");
-    records.push({
-      id: `sherlock:${identity.id}`,
-      name: assertSafeName(name),
-      url: identity.url,
-    });
+    if (anchor.parentNode?.tagName !== "li") {
+      featuredIds.push(identity.id);
+      continue;
+    }
+    const children = (anchor.childNodes ?? []).filter((node) => node.tagName);
+    if (children.length !== 3) throw new RefreshError("sherlock_row_invalid");
+    const name = assertSafeName(nodeText(children[0]));
+    const size = nodeText(children[1]);
+    rowCount += 1;
+    rowIds.add(identity.id);
+    if (/^[\d,.]+ \S+$/u.test(size) && /[1-9]/u.test(size)) {
+      records.push({
+        id: `sherlock:${identity.id}`,
+        name,
+        url: identity.url,
+      });
+    }
+  }
+  for (const id of featuredIds) {
+    if (!rowIds.has(id)) throw new RefreshError("sherlock_card_outside_list");
   }
   if (!records.length) throw new RefreshError("sherlock_cards_missing");
   return {
     records,
     rawCount: records.length,
-    directoryItems: records.length,
+    directoryItems: rowCount,
     nextUrl: nextPageFromDocument(document, pageUrl),
   };
 }
@@ -617,6 +658,8 @@ function createNetworkContext() {
     originDelay: new Map(),
     requestCounts: new Map(),
     robots: new Map(),
+    robotsAbsent: new Set(),
+    robotsPublished: new Set(),
     haltedOrigins: new Map(),
   };
 }
@@ -771,7 +814,12 @@ async function requestWithoutRobots(value, context, options, policy) {
     if (![301, 302, 303, 307, 308].includes(response.status)) return { ...response, url: current };
     if (redirects >= MAX_REDIRECTS) throw new RefreshError("redirect_cap");
     if (!response.headers.location) throw new RefreshError("redirect_location_missing");
-    current = validateAgainstPolicy(new URL(response.headers.location, current).href, policy);
+    try {
+      current = validateAgainstPolicy(new URL(response.headers.location, current).href, policy);
+    } catch (error) {
+      if (error instanceof RefreshError) throw new RefreshError("robots_unavailable");
+      throw error;
+    }
   }
 }
 
@@ -830,7 +878,7 @@ function robotsPattern(pattern) {
   return {
     source: anchored ? pattern.slice(0, -1) : pattern,
     anchored,
-    specificity: pattern.replace(/[\*$]/gu, "").length,
+    specificity: pattern.replace(/[*$]/gu, "").length,
   };
 }
 
@@ -904,6 +952,16 @@ export function robotsDecision(text, targetPath, userAgent = ROBOTS_AGENT) {
   };
 }
 
+export function robotsTextForResponse(response) {
+  if (response.status === 404 || response.status === 410) return "";
+  if (response.status !== 200) throw new RefreshError("robots_unavailable");
+  if (response.headers.contentType && !/^text\//iu.test(response.headers.contentType)) {
+    throw new RefreshError("robots_content_type_invalid");
+  }
+  parseRobots(response.body);
+  return response.body;
+}
+
 async function robotsForOrigin(origin, context) {
   if (!context.robots.has(origin)) {
     context.robots.set(
@@ -912,7 +970,7 @@ async function robotsForOrigin(origin, context) {
         const robotsUrl = new URL("/robots.txt", origin);
         const policy = {
           origins: new Set([robotsUrl.origin]),
-          pathPrefixes: new Map([[robotsUrl.origin, "/robots.txt"]]),
+          pathPrefixes: new Map([[robotsUrl.origin, "/"]]),
         };
         const response = await requestWithoutRobots(
           robotsUrl.href,
@@ -920,12 +978,13 @@ async function robotsForOrigin(origin, context) {
           { readBody: true, maxBytes: MAX_ROBOTS_BYTES },
           policy,
         );
-        if (response.status !== 200) throw new RefreshError("robots_unavailable");
-        if (response.headers.contentType && !/^text\//iu.test(response.headers.contentType)) {
-          throw new RefreshError("robots_content_type_invalid");
+        const text = robotsTextForResponse(response);
+        if (response.status === 404 || response.status === 410) {
+          context.robotsAbsent.add(origin);
+        } else {
+          context.robotsPublished.add(origin);
         }
-        parseRobots(response.body);
-        return response.body;
+        return text;
       })(),
     );
   }
@@ -957,7 +1016,7 @@ async function fetchPermitted(value, context, options, policy) {
     if ([401, 403, 429].includes(response.status)) {
       const code = response.status === 429 ? "rate_limited" : "access_denied";
       context.haltedOrigins.set(current.origin, code);
-      throw new RefreshError(code);
+      throw new RefreshError(code, { status: response.status });
     }
     if (response.headers.retryAfter) {
       context.haltedOrigins.set(current.origin, "retry_after_received");
@@ -976,7 +1035,15 @@ async function fetchPermitted(value, context, options, policy) {
     }
     if (redirects >= MAX_REDIRECTS) throw new RefreshError("redirect_cap");
     if (!response.headers.location) throw new RefreshError("redirect_location_missing");
-    current = validateAgainstPolicy(new URL(response.headers.location, current).href, policy);
+    const target = new URL(response.headers.location, current).href;
+    try {
+      current = validateAgainstPolicy(target, policy);
+    } catch (error) {
+      if (error instanceof RefreshError) {
+        throw new RefreshError(error.code, { ...error.details, redirectTo: evidenceUrl(target) });
+      }
+      throw error;
+    }
   }
 }
 
@@ -1025,7 +1092,15 @@ function replaceSourceRecords(records, sourceName, replacements, field = "platfo
   return retained;
 }
 
-function reconcileLiveRecords(previousRecords, candidateRecords) {
+function nameChurn(previousRecords, candidateRecords) {
+  const previousNames = new Set(previousRecords.map((record) => record.name.toLowerCase()));
+  const candidateNames = new Set(candidateRecords.map((record) => record.name.toLowerCase()));
+  const added = [...candidateNames].filter((name) => !previousNames.has(name)).length;
+  const removed = [...previousNames].filter((name) => !candidateNames.has(name)).length;
+  return (added + removed) / Math.max(previousNames.size, candidateNames.size, 1);
+}
+
+export function reconcileLiveRecords(previousRecords, candidateRecords, definition) {
   if (!candidateRecords.length) throw new RefreshError("candidate_inventory_empty");
   const previousUrls = new Set(
     previousRecords.map((record) => canonicalUrl(record.url ?? record.program_url)),
@@ -1038,7 +1113,14 @@ function reconcileLiveRecords(previousRecords, candidateRecords) {
   }
   const added = [...candidateUrls].filter((url) => !previousUrls.has(url)).sort(compareAscii);
   const removed = [...previousUrls].filter((url) => !candidateUrls.has(url)).sort(compareAscii);
-  const churn = (added.length + removed.length) / Math.max(previousUrls.size, candidateUrls.size, 1);
+  // A directory that moves may renumber every program, so URLs only compare
+  // within one directory.
+  const moved = previousRecords.some(
+    (record) => record.directory_url !== definition.directoryUrl,
+  );
+  const churn = moved
+    ? nameChurn(previousRecords, candidateRecords)
+    : (added.length + removed.length) / Math.max(previousUrls.size, candidateUrls.size, 1);
   if (churn > MAX_INVENTORY_CHURN) {
     throw new RefreshError("candidate_inventory_implausible_churn", {
       added: added.length,
@@ -1056,7 +1138,7 @@ async function refreshLiveSource({ definition, parser, previousRecords, context,
       parser,
       fetchPage: (url) => fetchDirectoryPage(url, attemptedAt, definition, context),
     });
-    const drift = reconcileLiveRecords(previousRecords, crawled.records);
+    const drift = reconcileLiveRecords(previousRecords, crawled.records, definition);
     return { ok: true, ...crawled, drift, failureCodes: [] };
   } catch (error) {
     return {
@@ -1095,6 +1177,7 @@ async function checkFirstPartyProgram(program, attemptedAt, context) {
       reason,
     };
   }
+  const origin = new URL(program.official_url).origin;
   try {
     const response = await fetchPermitted(
       program.official_url,
@@ -1108,20 +1191,27 @@ async function checkFirstPartyProgram(program, attemptedAt, context) {
         : response.status >= 200 && response.status < 300
           ? "reachable"
           : "http_error";
-    return {
+    const check = {
       id: program.id,
       url: evidenceUrl(program.official_url),
       attempted_at_utc: attemptedAt,
       status,
       http_status: response.status,
     };
+    if (context.robotsAbsent.has(origin)) check.robots = "absent";
+    return check;
   } catch (error) {
-    return {
+    const details = error instanceof RefreshError ? error.details : {};
+    const check = {
       id: program.id,
       url: evidenceUrl(program.official_url),
       attempted_at_utc: attemptedAt,
       status: errorCode(error),
     };
+    if (details.status !== undefined) check.http_status = details.status;
+    if (details.redirectTo !== undefined) check.redirect_to = details.redirectTo;
+    if (context.robotsAbsent.has(origin)) check.robots = "absent";
+    return check;
   }
 }
 
@@ -1169,13 +1259,28 @@ function retainedSourceRecords(platform, web3, attemptedAt) {
   });
 }
 
-function liveSourceRecord(definition, result, previousInventoryAt, attemptedAt) {
+function liveRobotsState(context, definition) {
+  const origin = new URL(definition.directoryUrl).origin;
+  if (context.robotsAbsent.has(origin)) return "absent";
+  if (context.robotsPublished.has(origin)) return "published";
+  return "unknown";
+}
+
+function liveSourceRecord(
+  definition,
+  result,
+  previousInventoryAt,
+  attemptedAt,
+  failingSinceUtc,
+  robots,
+) {
   return {
     source_id: definition.id,
     name: definition.name,
     directory_url: definition.directoryUrl,
     access_mode: "live_public_inventory",
     parser_version: definition.parserVersion,
+    robots,
     status: result.ok
       ? result.drift.added.length || result.drift.removed.length
         ? "live_inventory_promoted"
@@ -1185,6 +1290,7 @@ function liveSourceRecord(definition, result, previousInventoryAt, attemptedAt) 
     attempted_at_utc: attemptedAt,
     checked_at_utc: result.ok ? attemptedAt : null,
     inventory_at_utc: result.ok ? attemptedAt : previousInventoryAt,
+    failing_since_utc: failingSinceUtc,
     count: result.records.length,
     raw_count: result.rawCount,
     deduplicated_count: result.deduplicatedCount,
@@ -1341,10 +1447,23 @@ export function verifyGeneration({ independent, platform, web3, evidence }, seri
   ) {
     throw new RefreshError("source_count_mismatch");
   }
-  const expectedStatus = evidence.sources.every((source) => source.complete)
+  const liveSources = evidence.sources.filter(
+    (source) => source.access_mode === "live_public_inventory",
+  );
+  const expectedStatus = liveSources.every((source) => source.complete)
     ? "complete"
-    : "partial";
-  if (evidence.status !== expectedStatus) throw new RefreshError("generation_status_mismatch");
+    : "degraded";
+  const expectedFailedLiveSources = liveSources
+    .filter((source) => !source.complete)
+    .map((source) => source.source_id);
+  if (
+    evidence.status !== expectedStatus ||
+    !Array.isArray(evidence.failed_live_sources) ||
+    evidence.failed_live_sources.length !== expectedFailedLiveSources.length ||
+    evidence.failed_live_sources.some((id, index) => id !== expectedFailedLiveSources[index])
+  ) {
+    throw new RefreshError("generation_status_mismatch");
+  }
   if (
     typeof evidence.evidence_id !== "string" ||
     !SHA256_PATTERN.test(evidence.evidence_id) ||
@@ -1377,12 +1496,148 @@ export async function verifyStoredGeneration() {
   };
 }
 
-export async function refreshData({ dryRun = false, now = new Date() } = {}) {
-  const [independent, platform, web3] = await Promise.all(
-    [files.independent, files.platform, files.web3].map(async (file) =>
-      JSON.parse(await readFile(file, "utf8")),
-    ),
+const TRANSIENT_CHECK_STATUSES = new Set([
+  "network_request_timeout",
+  "network_request_failed",
+  "response_stream_error",
+  "dns_timeout",
+  "robots_unavailable",
+  "access_denied",
+  "rate_limited",
+  "retry_after_received",
+  "unexpected_error",
+]);
+
+const SOURCE_CHANGE_FIELDS = [
+  "directory_url",
+  "parser_version",
+  "access_mode",
+  "robots",
+  "complete",
+  "retention",
+  "failure_codes",
+];
+
+function sameJson(left, right) {
+  return JSON.stringify(left) === JSON.stringify(right);
+}
+
+function checkOutcome(check) {
+  const outcome = {
+    status: check?.status ?? null,
+    redirect_to: check?.redirect_to ?? null,
+  };
+  if (check?.status === "http_error") outcome.http_status = check?.http_status ?? null;
+  return JSON.stringify(outcome);
+}
+
+function transientCheck(check) {
+  if (TRANSIENT_CHECK_STATUSES.has(check?.status)) return true;
+  return check?.status === "http_error" && Number(check?.http_status) >= 500;
+}
+
+function firstPartyPages(evidence) {
+  return evidence?.sources?.find((source) => source.source_id === "first-party")?.pages ?? [];
+}
+
+function policyCheckChanged(previousEvidence, nextEvidence) {
+  const previousById = new Map(
+    firstPartyPages(previousEvidence).map((check) => [check.id, check]),
   );
+  const nextById = new Map(firstPartyPages(nextEvidence).map((check) => [check.id, check]));
+  if (previousById.size !== nextById.size) return true;
+  for (const [id, nextCheck] of nextById) {
+    const previousCheck = previousById.get(id);
+    if (!previousCheck || previousCheck.url !== nextCheck.url) return true;
+    if (checkOutcome(previousCheck) === checkOutcome(nextCheck) || transientCheck(nextCheck)) {
+      continue;
+    }
+    // Some sites alternate between answering and refusing, so recovery from a
+    // transient failure waits for the next write instead of causing one.
+    if (transientCheck(previousCheck) && nextCheck.status === "reachable") continue;
+    return true;
+  }
+  return false;
+}
+
+function sourcesChanged(previousEvidence, nextEvidence) {
+  const previousById = new Map(
+    (previousEvidence?.sources ?? []).map((source) => [source.source_id, source]),
+  );
+  const nextById = new Map(
+    (nextEvidence?.sources ?? []).map((source) => [source.source_id, source]),
+  );
+  const sourceIds = new Set([...previousById.keys(), ...nextById.keys()]);
+  for (const id of sourceIds) {
+    const previousSource = previousById.get(id);
+    const nextSource = nextById.get(id);
+    if (!previousSource || !nextSource) return true;
+    for (const field of SOURCE_CHANGE_FIELDS) {
+      if (id === "first-party" && (field === "complete" || field === "failure_codes")) continue;
+      if (!sameJson(previousSource[field], nextSource[field])) return true;
+    }
+  }
+  return false;
+}
+
+export function materialChange(previous, next, now) {
+  if (previous?.evidence?.schema_version !== next?.evidence?.schema_version) return "schema";
+  if (
+    !sameJson(previous?.independent?.programs, next?.independent?.programs) ||
+    !sameJson(previous?.platform?.programs, next?.platform?.programs) ||
+    !sameJson(previous?.web3?.records, next?.web3?.records)
+  ) {
+    return "inventory";
+  }
+  if (sourcesChanged(previous?.evidence, next?.evidence)) return "source";
+  if (policyCheckChanged(previous?.evidence, next?.evidence)) return "policy_check";
+  const nowMs = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  const previousAttempted = Date.parse(previous?.evidence?.attempted_at_utc);
+  if (
+    !Number.isFinite(nowMs) ||
+    !Number.isFinite(previousAttempted) ||
+    nowMs - previousAttempted >= MAX_RECORD_AGE_MS
+  ) {
+    return "heartbeat";
+  }
+  return null;
+}
+
+function failingSinceUtc(previousEvidence, sourceId, ok, attemptedAt) {
+  if (ok) return null;
+  const previousSource = previousEvidence?.sources?.find((source) => source.source_id === sourceId);
+  if (
+    previousSource &&
+    previousSource.complete === false &&
+    typeof previousSource.failing_since_utc === "string"
+  ) {
+    return previousSource.failing_since_utc;
+  }
+  return attemptedAt;
+}
+
+async function refreshData({ dryRun = false, now = new Date() } = {}) {
+  const readJson = async (file) => JSON.parse(await readFile(file, "utf8"));
+  const readPreviousEvidence = async () => {
+    try {
+      return JSON.parse(await readFile(files.evidence, "utf8"));
+    } catch (error) {
+      if (error?.code === "ENOENT") return null;
+      throw error;
+    }
+  };
+  const [independent, platform, web3, previousEvidence] = await Promise.all([
+    readJson(files.independent),
+    readJson(files.platform),
+    readJson(files.web3),
+    readPreviousEvidence(),
+  ]);
+  const previous = {
+    independent: structuredClone(independent),
+    platform: structuredClone(platform),
+    web3: structuredClone(web3),
+    evidence: previousEvidence,
+  };
   const attemptedAt = now.toISOString();
   const runId = `refresh-${attemptedAt.replace(/[-:.]/gu, "")}`;
   const context = createNetworkContext();
@@ -1397,6 +1652,7 @@ export async function refreshData({ dryRun = false, now = new Date() } = {}) {
         id: record.id,
         name: record.name,
         url: record.url,
+        directory_url: record.directory_url,
       })),
       context,
       attemptedAt,
@@ -1408,12 +1664,25 @@ export async function refreshData({ dryRun = false, now = new Date() } = {}) {
         id: record.id,
         name: record.name,
         url: record.program_url,
+        directory_url: record.source_directory_url,
       })),
       context,
       attemptedAt,
     }),
     mapLimit(independent.programs, (program) => checkFirstPartyProgram(program, attemptedAt, context)),
   ]);
+  const hackerOneFailingSince = failingSinceUtc(
+    previousEvidence,
+    "hackerone",
+    hackerOneResult.ok,
+    attemptedAt,
+  );
+  const sherlockFailingSince = failingSinceUtc(
+    previousEvidence,
+    "sherlock",
+    sherlockResult.ok,
+    attemptedAt,
+  );
 
   if (hackerOneResult.ok) {
     const previousByUrl = new Map(previousHackerOne.map((record) => [canonicalUrl(record.url), record]));
@@ -1456,9 +1725,7 @@ export async function refreshData({ dryRun = false, now = new Date() } = {}) {
     duplicates_removed: hackerOneResult.duplicatesRemoved,
     pages: hackerOneResult.pages.length,
     failure_codes: hackerOneResult.failureCodes,
-    consecutive_failures: hackerOneResult.ok
-      ? 0
-      : (platform.source_checks.HackerOne?.consecutive_failures ?? 0) + 1,
+    failing_since_utc: hackerOneFailingSince,
   };
   if (hackerOneResult.ok) platform.last_permitted_check_at_utc = attemptedAt;
 
@@ -1475,9 +1742,7 @@ export async function refreshData({ dryRun = false, now = new Date() } = {}) {
     duplicates_removed: sherlockResult.duplicatesRemoved,
     pages: sherlockResult.pages.length,
     failure_codes: sherlockResult.failureCodes,
-    consecutive_failures: sherlockResult.ok
-      ? 0
-      : (web3.source_checks.Sherlock?.consecutive_failures ?? 0) + 1,
+    failing_since_utc: sherlockFailingSince,
   };
   if (sherlockResult.ok) web3.last_permitted_check_at_utc = attemptedAt;
   web3.counts = Object.fromEntries(
@@ -1511,12 +1776,16 @@ export async function refreshData({ dryRun = false, now = new Date() } = {}) {
     hackerOneResult,
     platform.source_checks.HackerOne.inventory_at_utc,
     attemptedAt,
+    hackerOneFailingSince,
+    liveRobotsState(context, SOURCE_DEFINITIONS.HackerOne),
   );
   const sherlockSource = liveSourceRecord(
     SOURCE_DEFINITIONS.Sherlock,
     sherlockResult,
     web3.source_checks.Sherlock.inventory_at_utc,
     attemptedAt,
+    sherlockFailingSince,
+    liveRobotsState(context, SOURCE_DEFINITIONS.Sherlock),
   );
   const firstPartySource = firstPartySourceRecord(independent, firstPartyChecks, attemptedAt);
   const retainedSources = retainedSourceRecords(platform, web3, attemptedAt);
@@ -1552,15 +1821,21 @@ export async function refreshData({ dryRun = false, now = new Date() } = {}) {
       sha256: sha256(web3Content),
     },
   ];
+  const liveSources = sources.filter((source) => source.access_mode === "live_public_inventory");
+  const failedLiveSources = liveSources
+    .filter((source) => !source.complete)
+    .map((source) => source.source_id);
   const evidenceCore = {
-    schema_version: 1,
+    schema_version: 2,
     run_id: runId,
     attempted_at_utc: attemptedAt,
-    status: sources.every((source) => source.complete) ? "complete" : "partial",
+    status: liveSources.every((source) => source.complete) ? "complete" : "degraded",
+    failed_live_sources: failedLiveSources,
     coverage: {
       configured_sources: sources.length,
       evaluated_sources: sources.length,
       live_inventory_sources: 2,
+      live_inventories_fresh: liveSources.filter((source) => source.complete).length,
       public_policy_sources: 1,
       permission_limited_sources: retainedSources.length,
       complete_sources: sources.filter((source) => source.complete).length,
@@ -1588,7 +1863,10 @@ export async function refreshData({ dryRun = false, now = new Date() } = {}) {
     { independent: independentContent, platform: platformContent, web3: web3Content },
   );
 
-  if (!dryRun) {
+  const next = { independent, platform, web3, evidence };
+  const change = materialChange(previous, next, now);
+  const written = !dryRun && change !== null;
+  if (written) {
     await stageGeneration(
       [
         [files.independent, independentContent],
@@ -1600,47 +1878,159 @@ export async function refreshData({ dryRun = false, now = new Date() } = {}) {
     );
   }
 
-  return { evidence, independent, platform, web3 };
+  return { evidence, independent, platform, web3, change, written };
+}
+
+function parseCliArgs(argv) {
+  const seen = new Set();
+  for (const arg of argv) {
+    if (["--write", "--verify", "--help"].includes(arg)) {
+      if (seen.has(arg)) throw new UsageError(`Duplicate option: ${arg}`);
+      seen.add(arg);
+    }
+  }
+  let values;
+  try {
+    ({ values } = parseArgs({
+      args: argv,
+      strict: true,
+      allowPositionals: false,
+      options: {
+        write: { type: "boolean" },
+        verify: { type: "boolean" },
+        help: { type: "boolean" },
+      },
+    }));
+  } catch (error) {
+    throw new UsageError(error.message);
+  }
+  if (values.write && values.verify) {
+    throw new UsageError("--write and --verify cannot be combined");
+  }
+  return values;
+}
+
+function pidIsAlive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return error?.code === "EPERM";
+  }
+}
+
+async function lockHolder() {
+  try {
+    return Number.parseInt(await readFile(files.lock, "utf8"), 10);
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+async function acquireRefreshLock() {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      await writeFile(files.lock, String(process.pid), { flag: "wx" });
+      return () => rm(files.lock, { force: true });
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+    }
+    const pid = await lockHolder();
+    if (pid > 0 && pidIsAlive(pid)) break;
+    await rm(files.lock, { force: true });
+  }
+  throw new RefreshError("refresh_locked");
+}
+
+function firstPartyFailureEntries(source) {
+  return source.pages
+    .filter((check) => check.status !== "excluded_by_board_policy" && check.status !== "reachable")
+    .map((check) => {
+      const failure = { id: check.id, status: check.status };
+      if (check.http_status !== undefined) failure.http_status = check.http_status;
+      if (check.redirect_to !== undefined) failure.redirect_to = check.redirect_to;
+      return failure;
+    });
+}
+
+function refreshReport({ evidence, change, written, dryRun }) {
+  return {
+    dry_run: dryRun,
+    written,
+    change,
+    run_id: evidence.run_id,
+    attempted_at_utc: evidence.attempted_at_utc,
+    status: evidence.status,
+    failed_live_sources: evidence.failed_live_sources,
+    sources: Object.fromEntries(
+      evidence.sources.map((source) => {
+        const entry = {
+          status: source.status,
+          count: source.count,
+          raw_count: source.raw_count,
+          duplicates_removed: source.duplicates_removed,
+          failure_codes: source.failure_codes,
+        };
+        if (source.source_id === "first-party") {
+          entry.checked_count = source.checked_count;
+          entry.reachable_count = source.reachable_count;
+          entry.failures = firstPartyFailureEntries(source);
+        }
+        return [source.name, entry];
+      }),
+    ),
+  };
 }
 
 async function main() {
-  if (process.argv.includes("--verify")) {
-    console.log(JSON.stringify(await verifyStoredGeneration(), null, 2));
-    return;
+  const values = parseCliArgs(process.argv.slice(2));
+  if (values.help) {
+    console.log(
+      JSON.stringify(
+        { usage: "node scripts/refresh-data.mjs [--write | --verify | --help]" },
+        null,
+        2,
+      ),
+    );
+    return EXIT.ok;
   }
-  const dryRun = process.argv.includes("--dry-run");
-  const { evidence } = await refreshData({ dryRun });
-  console.log(
-    JSON.stringify(
-      {
-        dry_run: dryRun,
-        run_id: evidence.run_id,
-        evidence_id: evidence.evidence_id,
-        attempted_at_utc: evidence.attempted_at_utc,
-        status: evidence.status,
-        sources: Object.fromEntries(
-          evidence.sources.map((source) => [
-            source.name,
-            {
-              status: source.status,
-              count: source.count,
-              raw_count: source.raw_count,
-              duplicates_removed: source.duplicates_removed,
-              failure_codes: source.failure_codes,
-            },
-          ]),
-        ),
-      },
-      null,
-      2,
-    ),
-  );
+  if (values.verify) {
+    console.log(JSON.stringify(await verifyStoredGeneration(), null, 2));
+    return EXIT.ok;
+  }
+  const dryRun = !values.write;
+  const releaseLock = values.write ? await acquireRefreshLock() : null;
+  try {
+    const result = await refreshData({ dryRun });
+    console.log(
+      JSON.stringify(
+        refreshReport({
+          evidence: result.evidence,
+          change: result.change,
+          written: result.written,
+          dryRun,
+        }),
+        null,
+        2,
+      ),
+    );
+    return result.evidence.failed_live_sources.length ? EXIT.liveSourceFailed : EXIT.ok;
+  } finally {
+    if (releaseLock) await releaseLock();
+  }
 }
 
 const invokedPath = process.argv[1] ? pathToFileURL(resolve(process.argv[1])).href : null;
 if (invokedPath === import.meta.url) {
-  main().catch((error) => {
-    console.error(JSON.stringify({ status: "failed", error_code: errorCode(error) }));
-    process.exitCode = 1;
-  });
+  main()
+    .then((code) => {
+      process.exitCode = code;
+    })
+    .catch((error) => {
+      const payload = { status: "failed", error_code: errorCode(error) };
+      if (error instanceof UsageError) payload.message = error.message;
+      console.error(JSON.stringify(payload));
+      process.exitCode = error instanceof UsageError ? EXIT.usage : EXIT.failed;
+    });
 }
