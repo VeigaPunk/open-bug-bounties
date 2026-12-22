@@ -894,15 +894,15 @@
       }
     }
   ],
-  "refresh_run_id": "refresh-20261221T210911720Z",
-  "last_attempted_check_at_utc": "2026-12-21T21:09:11.720Z",
+  "refresh_run_id": "refresh-20261222T065015329Z",
+  "last_attempted_check_at_utc": "2026-12-22T06:50:15.329Z",
   "source_check": {
     "status": "partial_last_good_retained",
     "configured": 60,
     "checked": 47,
-    "reachable": 31,
+    "reachable": 30,
     "excluded": 13,
-    "errors": 16,
+    "errors": 17,
     "failure_codes": [
       "access_denied",
       "network_request_timeout",
@@ -911,5 +911,5 @@
     ],
     "retention": "No listing is removed automatically after a failed or missing check."
   },
-  "last_permitted_check_at_utc": "2026-12-21T21:09:11.720Z"
+  "last_permitted_check_at_utc": "2026-12-22T06:50:15.329Z"
 }
