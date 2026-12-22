@@ -13,9 +13,12 @@
 # testing
 /coverage
 
-# next.js
-/.next/
+# generated site
 /out/
+/out.*.tmp/
+
+# refresh lock
+/data/.refresh.lock
 
 # misc
 .DS_Store
@@ -30,12 +33,6 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
-# vercel
-.vercel
-
-# typescript
-next-env.d.ts
-*.tsbuildinfo
 /dist/
 
 # non-site research archive (kept out of the repo; see git history)

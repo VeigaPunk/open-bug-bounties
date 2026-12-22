@@ -1,7 +1,7 @@
-import independentProgramSeed from "./independent_programs.json";
-import platformProgramSeed from "./platform_programs.json";
-import web3ProgramSeed from "./web3_programs.json";
-import refreshEvidenceSeed from "./refresh_evidence.json";
+import independentProgramSeed from "./independent_programs.json" with { type: "json" };
+import platformProgramSeed from "./platform_programs.json" with { type: "json" };
+import web3ProgramSeed from "./web3_programs.json" with { type: "json" };
+import refreshEvidenceSeed from "./refresh_evidence.json" with { type: "json" };
 
 export type SourceKind = "Platform" | "First-party";
 export type Surface = "Web & cloud" | "Web3" | "Products" | "Open source" | "Mixed";
@@ -29,6 +29,7 @@ type RefreshSourceEvidence = {
   complete: boolean;
   attempted_at_utc: string;
   inventory_at_utc: string | null;
+  failing_since_utc?: string | null;
   count: number;
   configured_count?: number;
   checked_count?: number;
@@ -39,10 +40,23 @@ type RefreshSourceEvidence = {
   failure_codes: string[];
 };
 
+type RefreshCoverage = {
+  configured_sources: number;
+  evaluated_sources: number;
+  live_inventory_sources: number;
+  live_inventories_fresh: number;
+  public_policy_sources: number;
+  permission_limited_sources: number;
+  complete_sources: number;
+};
+
 type RefreshEvidence = {
+  schema_version: number;
   run_id: string;
   attempted_at_utc: string;
-  status: "complete" | "partial";
+  status: "complete" | "degraded";
+  failed_live_sources: string[];
+  coverage: RefreshCoverage;
   evidence_id: string;
   datasets: Array<{ id: string; path: string; records: number; sha256: string }>;
   sources: RefreshSourceEvidence[];
@@ -133,7 +147,7 @@ type IndependentSeed = {
 };
 
 const independentSeed = independentProgramSeed as IndependentSeed;
-const refreshEvidence = refreshEvidenceSeed as RefreshEvidence;
+const refreshEvidence = refreshEvidenceSeed as unknown as RefreshEvidence;
 const expectedDatasets = [
   ["independent", "data/independent_programs.json"],
   ["platform", "data/platform_programs.json"],
@@ -261,7 +275,15 @@ for (const program of candidates) {
 export const programs = [...deduped.values()].sort((a, b) => a.name.localeCompare(b.name));
 export const lastRefreshAttemptAt = refreshEvidence.attempted_at_utc;
 export const refreshEvidenceId = refreshEvidence.evidence_id;
-export const refreshHealth = refreshEvidence.status === "complete" ? "HEALTHY" : "PARTIAL";
+export const refreshHealth = refreshEvidence.status === "complete" ? "CURRENT" : "DEGRADED";
+const liveSources = refreshEvidence.sources.filter(
+  (source) => source.access_mode === "live_public_inventory",
+);
+export const failedLiveSources = liveSources
+  .filter((source) => !source.complete)
+  .map((source) => source.name);
+export const liveSourceCount = liveSources.length;
+export const freshLiveSourceCount = liveSources.filter((source) => source.complete).length;
 
 export type SourceCoverage = {
   id: string;
@@ -292,7 +314,8 @@ function sourceNote(source: RefreshSourceEvidence) {
         : "";
     return `Live directory ${date}${dedupe}`;
   }
-  return `Last good ${date} · refresh incomplete`;
+  const failingSince = source.failing_since_utc?.slice(0, 10) ?? "date unavailable";
+  return `Last good ${date} · refresh failing since ${failingSince}`;
 }
 
 export const sourceCoverage: SourceCoverage[] = refreshEvidence.sources.map((source) => {
@@ -317,11 +340,3 @@ export const sourceCoverage: SourceCoverage[] = refreshEvidence.sources.map((sou
   };
 });
 
-export const boardEvidence = {
-  runId: refreshEvidence.run_id,
-  evidenceId: refreshEvidence.evidence_id,
-  rawCandidates: candidates.length,
-  displayedPrograms: programs.length,
-  duplicatesRemoved: candidates.length - programs.length,
-  sourceCounts: Object.fromEntries(sourceCoverage.map((source) => [source.id, source.count])),
-};

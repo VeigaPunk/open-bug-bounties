@@ -1906,352 +1906,350 @@
       "kyc_required": true
     },
     {
-      "id": "sherlock:102",
+      "id": "sherlock:3",
       "name": "40acres Finance Update June 30th",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/102",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/3",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     },
     {
-      "id": "sherlock:300",
+      "id": "sherlock:4",
       "name": "Aave V4",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/300",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:437",
-      "name": "Aero",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/437",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:213",
-      "name": "Alphix - Dec 2025",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/213",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:105",
-      "name": "Axal - TEE & Server",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/105",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:400",
-      "name": "Babylon",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/400",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:148",
-      "name": "Beanstalk",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/148",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:114",
-      "name": "Cap",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/114",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:27",
-      "name": "Exactly",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/27",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:298",
-      "name": "Fira Protocol",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/298",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:1",
-      "name": "Flat Money",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/1",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:248",
-      "name": "Flying Tulip",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/248",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:412",
-      "name": "Golem Network",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/412",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:233",
-      "name": "Inverse Finance",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/233",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:425",
-      "name": "IOTA",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/425",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:433",
-      "name": "Kamino",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/433",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:125",
-      "name": "Mellow Core Vaults",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/125",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:122",
-      "name": "Midas",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/122",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:287",
-      "name": "Monolith Stablecoin Factory",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/287",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:350",
-      "name": "Moonwell",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/350",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/4",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     },
     {
       "id": "sherlock:11",
-      "name": "Napier",
+      "name": "Aero",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/11",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:455",
-      "name": "Osero SDK and Swap API",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/455",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:344",
-      "name": "Paradex",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/344",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:221",
-      "name": "Pinto",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/221",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:355",
-      "name": "Puffer",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/355",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:77",
-      "name": "Rubicon (rubicon.finance)",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/77",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:366",
-      "name": "Rujira",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/366",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:50",
-      "name": "Satlayer",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/50",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:272",
-      "name": "Scroll",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/272",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:82",
-      "name": "Seamless Leverage Tokens",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/82",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:17",
-      "name": "Sherlock",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/17",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
-      "kyc_required": null
-    },
-    {
-      "id": "sherlock:100",
-      "name": "Sport.Fun",
-      "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/100",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/11",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     },
     {
       "id": "sherlock:5",
+      "name": "Alphix - Dec 2025",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/5",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:6",
+      "name": "Axal - TEE & Server",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/6",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:7",
+      "name": "Babylon",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/7",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:8",
+      "name": "Beanstalk",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/8",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:9",
+      "name": "Cap",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/9",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:13",
+      "name": "Exactly",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/13",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:47",
+      "name": "Fira Protocol",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/47",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:14",
+      "name": "Flat Money",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/14",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:15",
+      "name": "Flying Tulip",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/15",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:17",
+      "name": "Golem Network",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/17",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:20",
+      "name": "IOTA",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/20",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:21",
+      "name": "Kamino",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/21",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:24",
+      "name": "Mellow Core Vaults",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/24",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:53",
+      "name": "Mezzanine",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/53",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:25",
+      "name": "Midas",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/25",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:19",
+      "name": "Monolith Stablecoin Factory",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/19",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:26",
+      "name": "Moonwell",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/26",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:27",
+      "name": "Napier",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/27",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:28",
+      "name": "Osero SDK and Swap API",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/28",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:29",
+      "name": "Paradex",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/29",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:31",
+      "name": "Pinto",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/31",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:32",
+      "name": "Puffer",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/32",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:33",
+      "name": "Rubicon (rubicon.finance)",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/33",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:34",
+      "name": "Rujira",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/34",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:36",
+      "name": "Satlayer",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/36",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:37",
+      "name": "Scroll",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/37",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:39",
+      "name": "Seamless Leverage Tokens",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/39",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:41",
+      "name": "Sherlock",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/41",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:16",
+      "name": "Sport.Fun",
+      "platform": "Sherlock",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/16",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
+      "kyc_required": null
+    },
+    {
+      "id": "sherlock:42",
       "name": "SYMMIO",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/5",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/42",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     },
     {
-      "id": "sherlock:407",
+      "id": "sherlock:43",
       "name": "Tenor Labs",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/407",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/43",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     },
     {
-      "id": "sherlock:12",
+      "id": "sherlock:44",
       "name": "Union",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/12",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/44",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     },
     {
-      "id": "sherlock:227",
+      "id": "sherlock:46",
       "name": "Usual - Fira UZR (Usual Zero Rate) module",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/227",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/46",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     },
     {
-      "id": "sherlock:56",
+      "id": "sherlock:45",
       "name": "Usual Labs",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/56",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/45",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     },
     {
-      "id": "sherlock:273",
+      "id": "sherlock:38",
       "name": "USX",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/273",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/38",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     },
     {
-      "id": "sherlock:438",
+      "id": "sherlock:48",
       "name": "Veda",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/438",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/48",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     },
     {
-      "id": "sherlock:384",
+      "id": "sherlock:50",
       "name": "Vesu",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/384",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/50",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     },
     {
-      "id": "sherlock:30",
+      "id": "sherlock:51",
       "name": "Yearn",
       "platform": "Sherlock",
-      "program_url": "https://audits.sherlock.xyz/bug-bounties/30",
-      "source_directory_url": "https://audits.sherlock.xyz/bug-bounties",
+      "program_url": "https://app.sherlock.xyz/bug-bounties/51",
+      "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
       "kyc_required": null
     }
   ],
-  "refresh_run_id": "refresh-20261222T065015329Z",
-  "last_attempted_check_at_utc": "2026-12-22T06:50:15.329Z",
+  "refresh_run_id": "refresh-20261222T000113947Z",
+  "last_attempted_check_at_utc": "2026-12-22T00:01:13.947Z",
   "source_checks": {
     "Sherlock": {
-      "checked_at_utc": null,
-      "status": "live_refresh_failed_snapshot_retained",
-      "inventory_at_utc": "2026-12-02T10:59:09.998Z",
+      "checked_at_utc": "2026-12-22T00:01:13.947Z",
+      "status": "live_inventory_promoted",
+      "inventory_at_utc": "2026-12-22T00:01:13.947Z",
       "included": 41,
-      "raw_count": null,
-      "duplicates_removed": null,
-      "pages": 0,
-      "failure_codes": [
-        "redirect_or_path_not_allowed"
-      ],
-      "consecutive_failures": 29
+      "raw_count": 41,
+      "duplicates_removed": 0,
+      "pages": 1,
+      "failure_codes": [],
+      "failing_since_utc": null
     }
   },
-  "last_permitted_check_at_utc": "2026-12-02T10:59:09.998Z",
+  "last_permitted_check_at_utc": "2026-12-22T00:01:13.947Z",
   "counts": {
     "Cantina": 51,
     "Immunefi": 187,
