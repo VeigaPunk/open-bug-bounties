@@ -3418,14 +3418,6 @@
       "industry": null
     },
     {
-      "id": "hackerone:brave",
-      "platform": "HackerOne",
-      "name": "Brave Software",
-      "url": "https://hackerone.com/brave",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
       "id": "hackerone:braze_inc",
       "platform": "HackerOne",
       "name": "Braze, Inc.",
@@ -4206,14 +4198,6 @@
       "platform": "HackerOne",
       "name": "Omarchy",
       "url": "https://hackerone.com/omarchy",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
-      "id": "hackerone:omise",
-      "platform": "HackerOne",
-      "name": "Omise",
-      "url": "https://hackerone.com/omise",
       "directory_url": "https://www.hackerone.com/bug-bounty-programs",
       "industry": null
     },
@@ -6018,20 +6002,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261223T190557401Z",
-  "last_attempted_check_at_utc": "2026-12-23T19:05:57.401Z",
+  "refresh_run_id": "refresh-20261224T185409905Z",
+  "last_attempted_check_at_utc": "2026-12-24T18:54:09.905Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-23T19:05:57.401Z",
+      "checked_at_utc": "2026-12-24T18:54:09.905Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-23T19:05:57.401Z",
-      "included": 208,
-      "raw_count": 208,
+      "inventory_at_utc": "2026-12-24T18:54:09.905Z",
+      "included": 206,
+      "raw_count": 206,
       "duplicates_removed": 0,
       "pages": 1,
       "failure_codes": [],
       "failing_since_utc": null
     }
   },
-  "last_permitted_check_at_utc": "2026-12-23T19:05:57.401Z"
+  "last_permitted_check_at_utc": "2026-12-24T18:54:09.905Z"
 }
