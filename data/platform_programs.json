@@ -3658,14 +3658,6 @@
       "industry": null
     },
     {
-      "id": "hackerone:dyson",
-      "platform": "HackerOne",
-      "name": "Dyson",
-      "url": "https://hackerone.com/dyson",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
       "id": "hackerone:early_warning",
       "platform": "HackerOne",
       "name": "Early Warning",
@@ -6002,20 +5994,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261224T185409905Z",
-  "last_attempted_check_at_utc": "2026-12-24T18:54:09.905Z",
+  "refresh_run_id": "refresh-20261225T062216537Z",
+  "last_attempted_check_at_utc": "2026-12-25T06:22:16.537Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-24T18:54:09.905Z",
+      "checked_at_utc": "2026-12-25T06:22:16.537Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-24T18:54:09.905Z",
-      "included": 206,
-      "raw_count": 206,
+      "inventory_at_utc": "2026-12-25T06:22:16.537Z",
+      "included": 205,
+      "raw_count": 205,
       "duplicates_removed": 0,
       "pages": 1,
       "failure_codes": [],
       "failing_since_utc": null
     }
   },
-  "last_permitted_check_at_utc": "2026-12-24T18:54:09.905Z"
+  "last_permitted_check_at_utc": "2026-12-25T06:22:16.537Z"
 }
