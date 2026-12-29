@@ -3410,14 +3410,6 @@
       "industry": null
     },
     {
-      "id": "hackerone:brave",
-      "platform": "HackerOne",
-      "name": "Brave Software",
-      "url": "https://hackerone.com/brave",
-      "directory_url": "https://www.hackerone.com/bug-bounty-programs",
-      "industry": null
-    },
-    {
       "id": "hackerone:braze_inc",
       "platform": "HackerOne",
       "name": "Braze, Inc.",
@@ -5978,20 +5970,20 @@
       "industry": "Marketing Tech"
     }
   ],
-  "refresh_run_id": "refresh-20261228T223830970Z",
-  "last_attempted_check_at_utc": "2026-12-28T22:38:30.970Z",
+  "refresh_run_id": "refresh-20261229T072048646Z",
+  "last_attempted_check_at_utc": "2026-12-29T07:20:48.646Z",
   "source_checks": {
     "HackerOne": {
-      "checked_at_utc": "2026-12-28T22:38:30.970Z",
+      "checked_at_utc": "2026-12-29T07:20:48.646Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-28T22:38:30.970Z",
-      "included": 203,
-      "raw_count": 203,
+      "inventory_at_utc": "2026-12-29T07:20:48.646Z",
+      "included": 202,
+      "raw_count": 202,
       "duplicates_removed": 0,
       "pages": 1,
       "failure_codes": [],
       "failing_since_utc": null
     }
   },
-  "last_permitted_check_at_utc": "2026-12-28T22:38:30.970Z"
+  "last_permitted_check_at_utc": "2026-12-29T07:20:48.646Z"
 }
