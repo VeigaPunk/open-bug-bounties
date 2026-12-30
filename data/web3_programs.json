@@ -2131,7 +2131,7 @@
     },
     {
       "id": "sherlock:37",
-      "name": "Scroll",
+      "name": "ScrollPaused",
       "platform": "Sherlock",
       "program_url": "https://app.sherlock.xyz/bug-bounties/37",
       "source_directory_url": "https://app.sherlock.xyz/bug-bounties",
@@ -2234,13 +2234,13 @@
       "kyc_required": null
     }
   ],
-  "refresh_run_id": "refresh-20261229T072048646Z",
-  "last_attempted_check_at_utc": "2026-12-29T07:20:48.646Z",
+  "refresh_run_id": "refresh-20261230T064540867Z",
+  "last_attempted_check_at_utc": "2026-12-30T06:45:40.867Z",
   "source_checks": {
     "Sherlock": {
-      "checked_at_utc": "2026-12-29T07:20:48.646Z",
+      "checked_at_utc": "2026-12-30T06:45:40.867Z",
       "status": "live_inventory_promoted",
-      "inventory_at_utc": "2026-12-29T07:20:48.646Z",
+      "inventory_at_utc": "2026-12-30T06:45:40.867Z",
       "included": 41,
       "raw_count": 41,
       "duplicates_removed": 0,
@@ -2249,7 +2249,7 @@
       "failing_since_utc": null
     }
   },
-  "last_permitted_check_at_utc": "2026-12-29T07:20:48.646Z",
+  "last_permitted_check_at_utc": "2026-12-30T06:45:40.867Z",
   "counts": {
     "Cantina": 51,
     "Immunefi": 187,
